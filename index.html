@@ -283,6 +283,14 @@ ul{list-style:none}
 }
 footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0));font-size:.8rem;color:var(--muted-2);text-align:center}
 [hidden]{display:none!important}
+
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:22px 0 10px}
+.pagination button{min-width:40px;min-height:40px;padding:0 12px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--text);font-weight:600}
+.pagination button:hover:not(:disabled){border-color:var(--purple);background:var(--surface-2)}
+.pagination button.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.pagination button:disabled{opacity:.35;cursor:not-allowed}
+.pagination-info{width:100%;text-align:center;color:var(--muted);font-size:.78rem}
+
 </style>
 <meta name="google-adsense-platform-account" content="ca-host-pub-1556223355139109">
 <meta name="google-adsense-platform-domain" content="blogspot.com">
@@ -363,7 +371,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
         <div class="deal-list" id="dealList" role="list">
   <article class="deal" data-slug="chatgpt" data-months="12" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=chatgpt.com" alt="ChatGPT logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="chatgpt.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=chatgpt.com" alt="ChatGPT logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">C</span>
       <span class="extra">+3 Deals</span>
     </div>
@@ -384,7 +392,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="claude" data-months="6" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=claude.ai" alt="Claude logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="claude.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=claude.ai" alt="Claude logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">C</span>
       
     </div>
@@ -405,7 +413,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="canva-ai" data-months="12" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=canva.com" alt="Canva AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="canva.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=canva.com" alt="Canva AI logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">C</span>
       <span class="extra">+2 Deals</span>
     </div>
@@ -426,7 +434,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="higgsfield-ai" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=higgsfield.ai" alt="Higgsfield AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="higgsfield.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=higgsfield.ai" alt="Higgsfield AI logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">H</span>
       
     </div>
@@ -447,7 +455,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="grok" data-months="6" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=grok.com" alt="Grok (xAI) logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="grok.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=grok.com" alt="Grok (xAI) logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">G</span>
       <span class="extra">+2 Deals</span>
     </div>
@@ -468,7 +476,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="google-gemini" data-months="12" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=gemini.google" alt="Google Gemini logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="gemini.google" src="https://www.google.com/s2/favicons?sz=128&amp;domain=gemini.google" alt="Google Gemini logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">G</span>
       <span class="extra">+1 Deal</span>
     </div>
@@ -489,7 +497,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="sora-openai" data-months="6" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=sora.com" alt="Sora by OpenAI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="sora.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=sora.com" alt="Sora by OpenAI logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">S</span>
       
     </div>
@@ -510,7 +518,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="cursor-ai" data-months="12" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=cursor.com" alt="Cursor AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="cursor.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=cursor.com" alt="Cursor AI logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">C</span>
       <span class="extra">+1 Deal</span>
     </div>
@@ -531,7 +539,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="gamma-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=gamma.app" alt="Gamma AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="gamma.app" src="https://www.google.com/s2/favicons?sz=128&amp;domain=gamma.app" alt="Gamma AI logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">G</span>
       
     </div>
@@ -552,7 +560,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="lovable-ai" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=lovable.dev" alt="Lovable AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="lovable.dev" src="https://www.google.com/s2/favicons?sz=128&amp;domain=lovable.dev" alt="Lovable AI logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">L</span>
       
     </div>
@@ -573,7 +581,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="veed-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=veed.io" alt="VEED AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="veed.io" src="https://www.google.com/s2/favicons?sz=128&amp;domain=veed.io" alt="VEED AI logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">V</span>
       
     </div>
@@ -594,7 +602,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="deepseek" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=deepseek.com" alt="DeepSeek logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="deepseek.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=deepseek.com" alt="DeepSeek logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">D</span>
       
     </div>
@@ -615,7 +623,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="github-copilot" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=github.com" alt="GitHub Copilot logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" style="display: none;">
+      <img data-domain="github.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=github.com" alt="GitHub Copilot logo" loading="lazy" onerror="handleLogoError(this)" style="display: none;">
       <span class="fallback" style="display: grid;">G</span>
       <span class="extra">+2 Deals</span>
     </div>
@@ -636,7 +644,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="invideo-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=invideo.io" alt="InVideo AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="invideo.io" src="https://www.google.com/s2/favicons?sz=128&amp;domain=invideo.io" alt="InVideo AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">I</span>
       
     </div>
@@ -657,7 +665,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="perplexity-ai" data-months="12" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=perplexity.ai" alt="Perplexity AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="perplexity.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=perplexity.ai" alt="Perplexity AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">P</span>
       
     </div>
@@ -678,7 +686,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="replit-ai" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=replit.com" alt="Replit AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="replit.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=replit.com" alt="Replit AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">R</span>
       
     </div>
@@ -699,7 +707,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="mistral-lechat" data-months="2" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=chat.mistral.ai" alt="Mistral Le Chat logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="chat.mistral.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=chat.mistral.ai" alt="Mistral Le Chat logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">M</span>
       
     </div>
@@ -720,7 +728,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="kling-ai" data-months="2" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=klingai.com" alt="Kling AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="klingai.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=klingai.com" alt="Kling AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">K</span>
       
     </div>
@@ -741,7 +749,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="codeium-windsurf" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=windsurf.com" alt="Windsurf (Codeium) logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="windsurf.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=windsurf.com" alt="Windsurf (Codeium) logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">W</span>
       
     </div>
@@ -762,7 +770,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="heygen-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=heygen.com" alt="HeyGen AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="heygen.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=heygen.com" alt="HeyGen AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">H</span>
       
     </div>
@@ -783,7 +791,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="elevenlabs" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=elevenlabs.io" alt="ElevenLabs logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="elevenlabs.io" src="https://www.google.com/s2/favicons?sz=128&amp;domain=elevenlabs.io" alt="ElevenLabs logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">E</span>
       
     </div>
@@ -804,7 +812,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="writesonic" data-months="1" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=writesonic.com" alt="Writesonic logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="writesonic.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=writesonic.com" alt="Writesonic logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">W</span>
       
     </div>
@@ -825,7 +833,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="udio-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=udio.com" alt="Udio AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="udio.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=udio.com" alt="Udio AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">U</span>
       
     </div>
@@ -846,7 +854,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="poe" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=poe.com" alt="Poe by Quora logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="poe.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=poe.com" alt="Poe by Quora logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">P</span>
       <span class="extra">+1 Deal</span>
     </div>
@@ -867,7 +875,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="luma-dream-machine" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=lumalabs.ai" alt="Luma Dream Machine logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="lumalabs.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=lumalabs.ai" alt="Luma Dream Machine logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">L</span>
       
     </div>
@@ -888,7 +896,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="bolt-new" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=bolt.new" alt="Bolt.new logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="bolt.new" src="https://www.google.com/s2/favicons?sz=128&amp;domain=bolt.new" alt="Bolt.new logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">B</span>
       
     </div>
@@ -909,7 +917,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="otter-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=otter.ai" alt="Otter.ai logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="otter.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=otter.ai" alt="Otter.ai logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">O</span>
       
     </div>
@@ -930,7 +938,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="runway-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=runway.com" alt="Runway AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="runway.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=runway.com" alt="Runway AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">R</span>
       
     </div>
@@ -951,7 +959,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="quillbot" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=quillbot.com" alt="QuillBot logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="quillbot.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=quillbot.com" alt="QuillBot logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">Q</span>
       
     </div>
@@ -972,7 +980,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="suno-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=suno.com" alt="Suno AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="suno.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=suno.com" alt="Suno AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">S</span>
       
     </div>
@@ -993,7 +1001,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="descript" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=descript.com" alt="Descript logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="descript.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=descript.com" alt="Descript logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">D</span>
       
     </div>
@@ -1014,7 +1022,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="notion-ai" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=notion.com" alt="Notion AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="notion.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=notion.com" alt="Notion AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">N</span>
       
     </div>
@@ -1035,7 +1043,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="you-com" data-months="2" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=you.com" alt="You.com logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="you.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=you.com" alt="You.com logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">Y</span>
       
     </div>
@@ -1056,7 +1064,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="grammarly" data-months="12" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=grammarly.com" alt="Grammarly logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="grammarly.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=grammarly.com" alt="Grammarly logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">G</span>
       <span class="extra">+2 Deals</span>
     </div>
@@ -1077,7 +1085,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="flux" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=blackforestlabs.ai" alt="Flux (Black Forest Labs) logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="blackforestlabs.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=blackforestlabs.ai" alt="Flux (Black Forest Labs) logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">F</span>
       
     </div>
@@ -1098,7 +1106,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="pika-labs" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=pika.art" alt="Pika Labs logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="pika.art" src="https://www.google.com/s2/favicons?sz=128&amp;domain=pika.art" alt="Pika Labs logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">P</span>
       
     </div>
@@ -1119,7 +1127,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="tabnine" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=tabnine.com" alt="Tabnine logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="tabnine.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=tabnine.com" alt="Tabnine logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">T</span>
       
     </div>
@@ -1140,7 +1148,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="fathom" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=fathom.video" alt="Fathom logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="fathom.video" src="https://www.google.com/s2/favicons?sz=128&amp;domain=fathom.video" alt="Fathom logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">F</span>
       
     </div>
@@ -1161,7 +1169,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="pictory-ai" data-months="2" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=pictory.ai" alt="Pictory AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="pictory.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=pictory.ai" alt="Pictory AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">P</span>
       
     </div>
@@ -1182,7 +1190,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="leonardo-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=leonardo.ai" alt="Leonardo AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="leonardo.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=leonardo.ai" alt="Leonardo AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">L</span>
       
     </div>
@@ -1203,7 +1211,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="beautiful-ai" data-months="1" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=beautiful.ai" alt="Beautiful.ai logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="beautiful.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=beautiful.ai" alt="Beautiful.ai logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">B</span>
       
     </div>
@@ -1224,7 +1232,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="character-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=character.ai" alt="Character.AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="character.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=character.ai" alt="Character.AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">C</span>
       
     </div>
@@ -1245,7 +1253,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="copy-ai" data-months="2" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=copy.ai" alt="Copy.ai logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="copy.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=copy.ai" alt="Copy.ai logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">C</span>
       
     </div>
@@ -1266,7 +1274,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="ideogram" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=ideogram.ai" alt="Ideogram logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="ideogram.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=ideogram.ai" alt="Ideogram logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">I</span>
       
     </div>
@@ -1287,7 +1295,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="hailuo-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=hailuoai.video" alt="Hailuo AI (MiniMax) logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="hailuoai.video" src="https://www.google.com/s2/favicons?sz=128&amp;domain=hailuoai.video" alt="Hailuo AI (MiniMax) logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">H</span>
       
     </div>
@@ -1308,7 +1316,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="blackbox-ai" data-months="3" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=blackbox.ai" alt="Blackbox AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="blackbox.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=blackbox.ai" alt="Blackbox AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">B</span>
       
     </div>
@@ -1329,7 +1337,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="zapier-ai" data-months="6" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=zapier.com" alt="Zapier AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="zapier.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=zapier.com" alt="Zapier AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">Z</span>
       
     </div>
@@ -1350,7 +1358,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="jasper-ai" data-months="1" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=jasper.ai" alt="Jasper AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="jasper.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=jasper.ai" alt="Jasper AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">J</span>
       
     </div>
@@ -1371,7 +1379,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="rytr" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=rytr.me" alt="Rytr logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="rytr.me" src="https://www.google.com/s2/favicons?sz=128&amp;domain=rytr.me" alt="Rytr logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">R</span>
       
     </div>
@@ -1392,7 +1400,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="playground-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=playground.com" alt="Playground AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="playground.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=playground.com" alt="Playground AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">P</span>
       
     </div>
@@ -1413,7 +1421,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="synthesia-ai" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=synthesia.io" alt="Synthesia AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="synthesia.io" src="https://www.google.com/s2/favicons?sz=128&amp;domain=synthesia.io" alt="Synthesia AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">S</span>
       
     </div>
@@ -1434,7 +1442,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="sudowrite" data-months="1" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=sudowrite.com" alt="Sudowrite logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="sudowrite.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=sudowrite.com" alt="Sudowrite logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">S</span>
       
     </div>
@@ -1455,7 +1463,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="recraft" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=recraft.ai" alt="Recraft logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="recraft.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=recraft.ai" alt="Recraft logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">R</span>
       
     </div>
@@ -1476,7 +1484,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="voicemod" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=voicemod.net" alt="Voicemod logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="voicemod.net" src="https://www.google.com/s2/favicons?sz=128&amp;domain=voicemod.net" alt="Voicemod logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">V</span>
       
     </div>
@@ -1497,7 +1505,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="midjourney" data-months="1" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=midjourney.com" alt="Midjourney logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="midjourney.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=midjourney.com" alt="Midjourney logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">M</span>
       
     </div>
@@ -1518,7 +1526,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="stable-diffusion" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=stability.ai" alt="Stable Diffusion (DreamStudio) logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="stability.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=stability.ai" alt="Stable Diffusion (DreamStudio) logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">S</span>
       
     </div>
@@ -1539,7 +1547,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="adobe-podcast" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=podcast.adobe.com" alt="Adobe Podcast logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="podcast.adobe.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=podcast.adobe.com" alt="Adobe Podcast logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">A</span>
       
     </div>
@@ -1560,7 +1568,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="adobe-firefly" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=firefly.adobe.com" alt="Adobe Firefly logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="firefly.adobe.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=firefly.adobe.com" alt="Adobe Firefly logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">A</span>
       <span class="extra">+1 Deal</span>
     </div>
@@ -1581,7 +1589,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="whisper" data-months="999" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=openai.com" alt="Whisper (OpenAI) logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="openai.com" src="https://www.google.com/s2/favicons?sz=128&amp;domain=openai.com" alt="Whisper (OpenAI) logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">W</span>
       
     </div>
@@ -1602,7 +1610,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
   </article>
   <article class="deal" data-slug="resemble-ai" data-months="2" role="listitem" tabindex="0">
     <div class="deal-logo">
-      <img src="https://www.google.com/s2/favicons?sz=128&amp;domain=resemble.ai" alt="Resemble AI logo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <img data-domain="resemble.ai" src="https://www.google.com/s2/favicons?sz=128&amp;domain=resemble.ai" alt="Resemble AI logo" loading="lazy" onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">R</span>
       
     </div>
@@ -1621,6 +1629,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;padding-bottom:calc(22px 
     </div>
     <div class="deal-cta"><button data-open="resemble-ai">View Offer</button></div>
   </article></div>
+        <nav class="pagination" id="pagination" aria-label="Offers pages"></nav>
         <div class="empty" id="empty" hidden="">
           <h3>No deals found</h3>
           <p>Try a different keyword or browse a category.</p>
@@ -3096,10 +3105,28 @@ const DEALS = [
 /* ============================================================ */
 const $  = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&","<":"<",">":">",'"':""","'":"'"}[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtNum = n => { if (n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"")+"M"; if (n>=1e3) return (n/1e3).toFixed(1).replace(/\.0$/,"")+"k"; return String(n); };
 const fmtDate = s => new Date(s+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
-const logoURL = d => "https://www.google.com/s2/favicons?sz=128&domain="+d;
+const logoURL = d => "https://www.google.com/s2/favicons?sz=128&domain="+encodeURIComponent(d);
+function handleLogoError(img){
+  const domain = img.dataset.domain || (() => {
+    try { return new URL(img.src).searchParams.get("domain") || ""; } catch(e) { return ""; }
+  })();
+  const fallbacks = domain ? [
+    "https://icons.duckduckgo.com/ip3/"+encodeURIComponent(domain)+".ico",
+    "https://favicon.im/"+encodeURIComponent(domain)+"?larger=true"
+  ] : [];
+  const attempt = Number(img.dataset.fallbackAttempt || 0);
+  if (attempt < fallbacks.length){
+    img.dataset.fallbackAttempt = String(attempt + 1);
+    img.src = fallbacks[attempt];
+    return;
+  }
+  img.style.display = "none";
+  const fallback = img.nextElementSibling;
+  if (fallback && fallback.classList.contains("fallback")) fallback.style.display = "grid";
+}
 const isHot = d => (d.durationMonths||0) >= 6;
 function highlight(text,q){
   if (!q) return esc(text);
@@ -3111,7 +3138,8 @@ const catName = id => {
   return map[id] || "Other";
 };
 const stars = r => "★".repeat(Math.floor(r)) + (r%1>=0.5?"½":"") + "☆".repeat(5-Math.ceil(r));
-const state = { q:"", sort:"latest", topic:"", brand:"", filter:"" };
+const PAGE_SIZE = 12;
+const state = { q:"", sort:"latest", topic:"", brand:"", filter:"", page:1 };
 
 /* Pick the noun for step 3 based on the deal's own fields. */
 function offerNoun(d){
@@ -3155,7 +3183,7 @@ function dealHTML(d,q){
   <article class="deal" data-slug="${esc(d.slug)}" data-months="${d.durationMonths||0}" role="listitem" tabindex="0">
     <div class="deal-logo">
       <img src="${esc(logoURL(d.domain))}" alt="${esc(d.brand)} logo" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+           onerror="handleLogoError(this)">
       <span class="fallback" style="display:none">${esc(d.brand.charAt(0))}</span>
       ${extra}
     </div>
@@ -3211,11 +3239,36 @@ function filteredDeals(){
   return list;
 }
 
+function renderPagination(total){
+  const nav = $("#pagination");
+  const pages = Math.ceil(total / PAGE_SIZE);
+  if (!nav) return;
+  if (pages <= 1){ nav.innerHTML = ""; return; }
+  const current = Math.min(state.page, pages);
+  const buttons = [];
+  buttons.push(`<button type="button" data-page="${current-1}" ${current===1?"disabled":""} aria-label="Previous page">←</button>`);
+  let first = Math.max(1, current - 2);
+  let last = Math.min(pages, first + 4);
+  first = Math.max(1, last - 4);
+  if (first > 1) buttons.push(`<button type="button" data-page="1">1</button>${first>2?'<span>…</span>':""}`);
+  for (let p=first; p<=last; p++){
+    buttons.push(`<button type="button" data-page="${p}" class="${p===current?"active":""}" ${p===current?'aria-current="page"':""}>${p}</button>`);
+  }
+  if (last < pages) buttons.push(`${last<pages-1?'<span>…</span>':""}<button type="button" data-page="${pages}">${pages}</button>`);
+  buttons.push(`<button type="button" data-page="${current+1}" ${current===pages?"disabled":""} aria-label="Next page">→</button>`);
+  nav.innerHTML = buttons.join("") + `<div class="pagination-info">Page ${current} of ${pages} · ${total} offers</div>`;
+}
+
 function renderList(){
   const list = filteredDeals();
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  state.page = Math.min(Math.max(1, state.page), pages);
+  const start = (state.page - 1) * PAGE_SIZE;
+  const pageItems = list.slice(start, start + PAGE_SIZE);
   const grid = $("#dealList");
   $("#empty").hidden = list.length > 0;
-  grid.innerHTML = list.map(d=>dealHTML(d,state.q.trim())).join("");
+  grid.innerHTML = pageItems.map(d=>dealHTML(d,state.q.trim())).join("");
+  renderPagination(list.length);
   if (state.q){
     $("#pageTitle").textContent = `Search Results for "${state.q}"`;
     $("#pageSub").textContent = "Showing the most relevant AI tools for your search.";
@@ -3313,7 +3366,7 @@ function renderDetail(slug){
       <div class="detail-head">
         <div class="detail-logo">
           <img src="${esc(logoURL(d.domain))}" alt="${esc(d.brand)} logo"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+               onerror="handleLogoError(this)">
           <span class="fallback" style="display:none">${esc(d.brand.charAt(0))}</span>
         </div>
         <div>
@@ -3434,7 +3487,7 @@ function renderDetail(slug){
         <div class="related-tools">
           ${related.map(r=>`
             <a class="related-tool" href="#/deal/${esc(r.slug)}">
-              <img src="${esc(logoURL(r.domain))}" alt="" onerror="this.style.visibility='hidden'">
+              <img src="${esc(logoURL(r.domain))}" alt="" onerror="handleLogoError(this)">
               <div>
                 <div class="nm">${esc(r.brand)}</div>
                 <div class="ct">${esc(r.trialDuration)}</div>
@@ -3464,6 +3517,7 @@ function showView(v){
 }
 
 function route(){
+  state.page = 1;
   const raw = location.hash.replace(/^#/, "") || "/";
   const path = raw.split("?")[0];
   if (path.startsWith("/deal/")){ renderDetail(path.slice(6)); return; }
@@ -3479,6 +3533,7 @@ $("#topSearch").addEventListener("input", e => {
   clearTimeout(deb);
   deb = setTimeout(()=>{
     state.q = e.target.value;
+    state.page = 1;
     if (location.hash.startsWith("#/deal/")) location.hash = "#/";
     renderList();showView("home");
   },180);
@@ -3487,7 +3542,14 @@ document.addEventListener("keydown", e=>{
   if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="k"){e.preventDefault();$("#topSearch").focus();$("#topSearch").select();}
   if (e.key==="Escape") $("#topSearch").blur();
 });
-$$(".tab").forEach(t=>t.addEventListener("click",()=>{state.sort=t.dataset.sort;renderList();}));
+$$(".tab").forEach(t=>t.addEventListener("click",()=>{state.sort=t.dataset.sort;state.page=1;renderList();}));
+$("#pagination").addEventListener("click", e=>{
+  const button = e.target.closest("[data-page]");
+  if (!button || button.disabled) return;
+  state.page = Number(button.dataset.page) || 1;
+  renderList();
+  $("#dealList").scrollIntoView({behavior:"smooth",block:"start"});
+});
 $("#dealList").addEventListener("click", e=>{
   const btn = e.target.closest("[data-open]");
   if (btn){ location.hash = "#/deal/"+btn.dataset.open; return; }
